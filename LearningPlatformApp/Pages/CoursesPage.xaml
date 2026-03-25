@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LearningPlatformApp.Pages.CoursesPage"
+             Title="Courses"
+             BackgroundColor="{StaticResource BackgroundColor}">
+    <VerticalStackLayout Padding="20">
+        <Label 
+            Text="Courses"
+            FontSize="28"
+            HorizontalOptions="Center" />
+        <Button 
+            Text="Создать курс"
+            Clicked="OnCreateCourseClicked" />
+        <CollectionView x:Name="CoursesCollection" 
+                        SelectionMode="Single"
+                        SelectionChanged="OnCourseSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="Gray" StrokeThickness="1" Padding="10" Margin="5">
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="{Binding Title}"
+                                FontSize="18"
+                                FontAttributes="Bold" />
+                            <Label 
+                                Text="{Binding Description}"
+                                FontSize="14" />
+                            <Label
+                                Text="{Binding Category}"
+                                FontSize="12"
+                                TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

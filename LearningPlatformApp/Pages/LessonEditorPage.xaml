@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LearningPlatformApp.Pages.LessonEditorPage"
+             Title="Lesson Editor"
+             BackgroundColor="{StaticResource BackgroundColor}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label 
+                Text="Редактирование урока"
+                FontSize="24" />
+            <Border>
+                <Entry 
+                    x:Name="TitleEntry"
+                    Placeholder="Название урока" />
+            </Border>
+            <Editor 
+                x:Name="ContentEditor"
+                Placeholder="Текст урока"
+                AutoSize="TextChanges"
+                HeightRequest="150"/>
+            <Border>
+                <Entry 
+                    x:Name="VideoEntry"
+                    Placeholder="Ссылка на видео (YouTube)" />
+            </Border>
+            <Button 
+                Text="💾 Сохранить"
+                Clicked="OnSaveClicked"/>
+            <Label x:Name="ResultLabel"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

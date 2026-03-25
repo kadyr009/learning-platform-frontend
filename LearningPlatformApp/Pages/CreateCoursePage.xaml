@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LearningPlatformApp.Pages.CreateCoursePage"
+             Title="Create Course"
+             BackgroundColor="{StaticResource BackgroundColor}">
+    <VerticalStackLayout Padding="30" Spacing="15">
+        <Label 
+            Text="Создание курса"
+            FontSize="26" 
+            HorizontalOptions="Center" />
+        <Border>
+            <Entry 
+                x:Name="TitleEntry"
+                Placeholder="Название курса" />
+        </Border>
+        <Border>
+            <Entry
+                x:Name="DescriptionEntry"
+                Placeholder="Описание" />
+        </Border>
+        <Border>
+            <Entry
+                x:Name="CategoryEntry"
+                Placeholder="Категория" />
+        </Border>
+        <Button
+            Text="Создать"
+            Clicked="OnCreateClicked" />
+        <Label
+            x:Name="ResultLabel"
+            TextColor="Red" />
+    </VerticalStackLayout>
+</ContentPage>
