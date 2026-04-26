@@ -3,36 +3,106 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="LearningPlatformApp.Pages.CourseDetailsPage"
              BackgroundColor="{StaticResource BackgroundColor}">
+
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="15">
-            <Label 
-                x:Name="TitleLabel"
-                FontSize="24"
-                FontAttributes="Bold" />
-            <ProgressBar 
-                x:Name="CourseProgress"
-                Progress="0.5"
-                HeightRequest="10"/>
+
+            <!-- Заголовок -->
+            <Label x:Name="TitleLabel"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextColor}" />
+
+            <!-- Карточка прогресса -->
+            <Border Padding="15">
+                <VerticalStackLayout Spacing="8">
+
+                    <Label Text="Прогресс курса"
+                           FontAttributes="Bold"
+                           FontSize="14"
+                           TextColor="{StaticResource SecondaryTextColor}" />
+
+                    <ProgressBar x:Name="CourseProgress"
+                                 HeightRequest="10"
+                                 ProgressColor="{StaticResource PrimaryColor}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Модули -->
+            <Label Text="Модули"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextColor}" />
+
             <CollectionView x:Name="ModulesCollection">
+
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <VerticalStackLayout>
-                            <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold"/>
-                            <CollectionView ItemsSource="{Binding Lessons}"
-                                SelectionMode="Single"
-                                SelectionChanged="OnLessonSelected">
-                                <CollectionView.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border Stroke="Gray" StrokeThickness="1" Padding="10" Margin="5">
-                                            <Label Text="{Binding Title}" FontSize="16"/>
-                                        </Border>
-                                    </DataTemplate>
-                                </CollectionView.ItemTemplate>
-                            </CollectionView>
-                        </VerticalStackLayout>
+
+                        <Border Padding="12"
+                                Margin="0,8">
+
+                            <VerticalStackLayout Spacing="10">
+
+                                <!-- Название модуля -->
+                                <Label Text="{Binding Title}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextColor}" />
+
+                                <!-- Уроки -->
+                                <CollectionView ItemsSource="{Binding Lessons}"
+                                                SelectionMode="Single"
+                                                SelectionChanged="OnLessonSelected">
+
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+
+                                            <Border Padding="10"
+                                                    Margin="0,5"
+                                                    BackgroundColor="#F2F0FF">
+
+                                                <Grid ColumnDefinitions="Auto,*">
+
+                                                    <!-- иконка урока -->
+                                                    <Label Text="📘"
+                                                           FontSize="18"
+                                                           VerticalOptions="Center"/>
+
+                                                    <!-- текст -->
+                                                    <VerticalStackLayout Grid.Column="1">
+
+                                                        <Label Text="{Binding Title}"
+                                                               FontSize="15"
+                                                               FontAttributes="Bold"
+                                                               TextColor="{StaticResource TextColor}" />
+
+                                                        <Label Text="Нажмите чтобы открыть"
+                                                               FontSize="11"
+                                                               TextColor="{StaticResource SecondaryTextColor}" />
+
+                                                    </VerticalStackLayout>
+
+                                                </Grid>
+
+                                            </Border>
+
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+
+                                </CollectionView>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
+
             </CollectionView>
+
         </VerticalStackLayout>
     </ScrollView>
+
 </ContentPage>

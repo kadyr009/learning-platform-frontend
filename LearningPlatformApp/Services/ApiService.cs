@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using LearningPlatformApp.Models.Auth;
 using LearningPlatformApp.Models.Course;
+using LearningPlatformApp.Models.User;
 
 namespace LearningPlatformApp.Services;
 
@@ -15,7 +16,7 @@ public class ApiService
     public ApiService(JsonSerializerOptions options)
     {
         _client = new HttpClient();
-        _client.BaseAddress = new Uri("http://10.238.118.71:5069");
+        _client.BaseAddress = new Uri("http://10.135.98.71:5069");
         _options = options;
     }
 
@@ -149,7 +150,8 @@ public class ApiService
             content = "",
             videoUrl = "",
             moduleId = moduleId,
-            order = 1
+            order = 1,
+            type = 0
         };
 
         var response = await _client.PostAsJsonAsync("api/Lesson", data);
@@ -172,13 +174,165 @@ public class ApiService
             title = lesson.Title,
             content = lesson.Content,
             videoUrl = lesson.VideoUrl,
-            order = lesson.Order
+            order = lesson.Order,
+            type = lesson.Type
         };
 
         var response = await _client.PutAsJsonAsync(
             $"api/Lesson/{lesson.Id}",
             data
         );
+
+        return response.IsSuccessStatusCode;
+    }
+
+    public async Task<QuizModel?> GetQuiz(int lessonId)
+    {
+        var token = await AuthStorage.GetToken();
+
+        _client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+
+        var response = await _client.GetAsync($"/api/Quiz/lesson/{lessonId}");
+
+        if (!response.IsSuccessStatusCode)
+            return null;
+
+        return await response.Content.ReadFromJsonAsync<QuizModel>(_options);
+    }
+
+    public async Task<bool?> AnswerQuiz(int quizId, int optionId)
+    {
+        var token = await AuthStorage.GetToken();
+
+        _client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+
+        var data = new
+        {
+            quizId = quizId,
+            selectedOptionId = optionId
+        };
+
+        var response = await _client.PostAsJsonAsync("/api/Quiz/answer", data);
+
+        if (!response.IsSuccessStatusCode)
+            return null;
+
+        var result = await response.Content.ReadFromJsonAsync<JsonElement>();
+
+        return result.GetProperty("correct").GetBoolean();
+    }
+
+    public async Task<CodeTaskModel?> GetCodeTask(int lessonId)
+    {
+        var token = await AuthStorage.GetToken();
+
+        _client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+
+        var response = await _client.GetAsync($"/api/CodeTask/lesson/{lessonId}");
+
+        if (!response.IsSuccessStatusCode)
+            return null;
+
+        return await response.Content.ReadFromJsonAsync<CodeTaskModel>(_options);
+    }
+
+    public async Task<bool?> RunCode(int codeTaskId, string sourceCode)
+    {
+        var token = await AuthStorage.GetToken();
+
+        _client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+
+        var data = new
+        {
+            codeTaskId = codeTaskId,
+            sourceCode = sourceCode
+        };
+
+        var response = await _client.PostAsJsonAsync("/api/Code/run", data);
+
+        if (!response.IsSuccessStatusCode)
+            return null;
+
+        var result = await response.Content.ReadFromJsonAsync<JsonElement>();
+
+        // ⚠️ предполагаем что бэк возвращает что-то вроде:
+        // { "correct": true }
+
+        if (result.TryGetProperty("correct", out var correct))
+            return correct.GetBoolean();
+
+        return null;
+    }
+
+    public async Task<UserProfileModel?> GetProfile()
+    {
+        var token = await AuthStorage.GetToken();
+
+        _client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+
+        var response = await _client.GetAsync("/api/User/me");
+
+        if (!response.IsSuccessStatusCode)
+            return null;
+
+        return await response.Content.ReadFromJsonAsync<UserProfileModel>(_options);
+    }
+
+    public async Task<List<UserAchievementModel>?> GetAchievements()
+    {
+        var token = await AuthStorage.GetToken();
+
+        _client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+
+        var response = await _client.GetAsync("/api/User/achievements");
+
+        if (!response.IsSuccessStatusCode)
+            return null;
+
+        return await response.Content.ReadFromJsonAsync<List<UserAchievementModel>>(_options);
+    }
+
+    public async Task<List<LeaderboardUserModel>?> GetLeaderboard()
+    {
+        var token = await AuthStorage.GetToken();
+
+        _client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+
+        var response = await _client.GetAsync("/api/User/leaderboard");
+
+        if (!response.IsSuccessStatusCode)
+            return null;
+
+        return await response.Content.ReadFromJsonAsync<List<LeaderboardUserModel>>(_options);
+    }
+
+    public async Task<bool> CreateQuiz(object quiz)
+    {
+        var token = await AuthStorage.GetToken();
+
+        _client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+
+        var response = await _client.PostAsJsonAsync("/api/Quiz", quiz);
+
+        return response.IsSuccessStatusCode;
+    }
+
+    public async Task<bool> CreateCodeTask(object codeTask)
+    {
+        var token = await AuthStorage.GetToken();
+
+        _client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+
+        var response = await _client.PostAsJsonAsync("/api/CodeTask", codeTask);
 
         return response.IsSuccessStatusCode;
     }

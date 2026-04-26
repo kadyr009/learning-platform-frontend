@@ -1,39 +1,140 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:LearningPlatformApp.Views"
              x:Class="LearningPlatformApp.Pages.CoursesPage"
-             Title="Courses"
              BackgroundColor="{StaticResource BackgroundColor}">
-    <VerticalStackLayout Padding="20">
-        <Label 
-            Text="Courses"
-            FontSize="28"
-            HorizontalOptions="Center" />
-        <Button 
-            Text="Создать курс"
-            Clicked="OnCreateCourseClicked" />
-        <CollectionView x:Name="CoursesCollection" 
-                        SelectionMode="Single"
-                        SelectionChanged="OnCourseSelected">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Border Stroke="Gray" StrokeThickness="1" Padding="10" Margin="5">
-                        <VerticalStackLayout>
-                            <Label 
-                                Text="{Binding Title}"
-                                FontSize="18"
-                                FontAttributes="Bold" />
-                            <Label 
-                                Text="{Binding Description}"
-                                FontSize="14" />
-                            <Label
-                                Text="{Binding Category}"
-                                FontSize="12"
-                                TextColor="Gray" />
-                        </VerticalStackLayout>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-    </VerticalStackLayout>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- 👤 HEADER -->
+                <Border Padding="15"
+        BackgroundColor="#EFEAFF">
+
+                    <VerticalStackLayout Spacing="4">
+
+                        <Label x:Name="WelcomeLabel"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               Text="🎮 ГЕРОЙ"/>     
+
+                        <Label x:Name="LevelLabel"
+                               FontSize="14"
+                               Text="LVL 3 • 250 XP"
+                               TextColor="{StaticResource SecondaryTextColor}"/>
+
+                        <ProgressBar Progress="0.6"
+                                     ProgressColor="{StaticResource PrimaryColor}"
+                                     HeightRequest="8"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- ⭐ ПРОДОЛЖИТЬ -->
+                <Border Padding="15"
+        BackgroundColor="#E8F5FF"
+        StrokeThickness="0">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label Text="🎯 АКТИВНАЯ МИССИЯ"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource PrimaryColor}"/>      
+
+                        <Label x:Name="ContinueCourseTitle"
+                               FontSize="16"
+                               FontAttributes="Bold"/>
+
+                        <Label x:Name="ContinueCourseDescription"
+                               FontSize="12"
+                               TextColor="{StaticResource SecondaryTextColor}"/>
+
+                        <ProgressBar x:Name="ContinueProgress"
+                                     HeightRequest="8"
+                                     ProgressColor="{StaticResource PrimaryColor}"/>
+
+                    </VerticalStackLayout>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnContinueTapped"/>
+                    </Border.GestureRecognizers>
+
+                </Border>
+
+                <!-- 📚 ВСЕ КУРСЫ -->
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Все курсы"
+                           FontSize="18"
+                           FontAttributes="Bold"/>
+
+                    <CollectionView x:Name="CoursesCollection"
+                                    SelectionMode="Single"
+                                    SelectionChanged="OnCourseSelected">
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border Padding="16"
+                                        Margin="0,10,0,20"
+                                        BackgroundColor="White"
+                                        StrokeThickness="0">    
+
+                                    <Border.Shadow>
+                                        <Shadow Brush="#1A000000"
+                                                Offset="0,8"
+                                                Radius="18"
+                                                Opacity="1"/>
+                                    </Border.Shadow>
+
+                                    <VerticalStackLayout Spacing="10">
+
+                                        <!-- TITLE -->
+                                        <Label Text="{Binding Title}"
+                                               FontSize="18"
+                                               FontAttributes="Bold"/>
+
+                                        <!-- DESCRIPTION -->
+                                        <Label Text="{Binding Description}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource SecondaryTextColor}"/>
+
+                                        <!-- CATEGORY BADGE -->
+                                        <Border BackgroundColor="{StaticResource PrimaryColor}"
+                                                Padding="8,4"
+                                                StrokeThickness="0"
+                                                HorizontalOptions="Start">
+
+                                            <Label Text="{Binding Category}"
+                                                   FontSize="11"
+                                                   TextColor="White"
+                                                   FontAttributes="Bold"/>
+
+                                        </Border>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <!-- 🔻 NAVBAR -->
+        <views:BottomNavBar Grid.Row="1" ActiveTab="Courses"/>
+
+    </Grid>
+
 </ContentPage>

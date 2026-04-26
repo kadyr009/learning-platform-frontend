@@ -2,32 +2,68 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="LearningPlatformApp.Pages.LoginPage"
-             Title="Login"
              BackgroundColor="{StaticResource BackgroundColor}">
-    <VerticalStackLayout Padding="30" Spacing="15">
-        <Label 
-            Text="Login"
-            FontSize="28" 
-            HorizontalOptions="Center" />
-        <Border>
-            <Entry
-                x:Name="EmailEntry"
-                Placeholder="Email" />
+
+    <VerticalStackLayout Padding="30" Spacing="18"
+                         VerticalOptions="Center">
+
+        <!-- 🎮 HEADER -->
+        <Label Text="🎮 ВХОД В СИСТЕМУ"
+               FontSize="26"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="{StaticResource PrimaryColor}" />
+
+        <Label Text="Продолжи обучение и получи XP"
+               FontSize="14"
+               HorizontalOptions="Center"
+               TextColor="{StaticResource SecondaryTextColor}" />
+
+        <!-- 📦 CARD -->
+        <Border Padding="20"
+                StrokeShape="RoundRectangle 20">
+
+            <VerticalStackLayout Spacing="12">
+
+                <!-- EMAIL -->
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="📧" FontSize="18"/>
+                    <Entry x:Name="EmailEntry"
+                           Placeholder="Email"
+                           BackgroundColor="Transparent"/>
+                </HorizontalStackLayout>
+
+                <!-- PASSWORD -->
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="🔒" FontSize="18"/>
+                    <Entry x:Name="PasswordEntry"
+                           Placeholder="Пароль"
+                           IsPassword="True"
+                           BackgroundColor="Transparent"/>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+
         </Border>
-        <Border>
-            <Entry
-                x:Name="PasswordEntry"
-                Placeholder="Password"
-                IsPassword="True" />
-        </Border>
-        <Button
-            Text ="Login"
-            Clicked="OnLoginClicked" />
-        <Button
-            Text="Нет аккаунта? Зарегистрироваться"
-            Clicked="OnGoToRegisterClicked" />
-        <Label 
-            x:Name="ResultLabel"
-            TextColor="Red" />
+
+        <!-- LOGIN BUTTON -->
+        <Button Text="▶ ВОЙТИ"
+                Clicked="OnLoginClicked"
+                BackgroundColor="{StaticResource PrimaryDark}"
+                TextColor="White"
+                FontAttributes="Bold"/>
+
+        <!-- REGISTER -->
+        <Button Text="🆕 СОЗДАТЬ АККАУНТ"
+                Clicked="OnGoToRegisterClicked"
+                BackgroundColor="Transparent"
+                TextColor="{StaticResource PrimaryColor}"/>
+
+        <!-- RESULT -->
+        <Label x:Name="ResultLabel"
+               TextColor="Red"
+               HorizontalOptions="Center"/>
+
     </VerticalStackLayout>
+
 </ContentPage>

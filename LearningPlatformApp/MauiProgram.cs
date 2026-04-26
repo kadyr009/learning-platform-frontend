@@ -35,6 +35,8 @@ public static class MauiProgram
         builder.Services.AddTransient<LessonPage>();
         builder.Services.AddTransient<EditCoursePage>();
         builder.Services.AddTransient<LessonEditorPage>();
+        builder.Services.AddTransient<ProfilePage>();
+        builder.Services.AddTransient<LeaderboardPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

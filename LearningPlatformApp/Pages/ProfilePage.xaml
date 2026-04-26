@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:LearningPlatformApp.Views"
+    x:Class="LearningPlatformApp.Pages.ProfilePage"
+    BackgroundColor="{StaticResource BackgroundColor}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- 🧑‍💻 HEADER -->
+                <Border>
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+
+                        <!-- Аватар (заглушка) -->
+                        <Border BackgroundColor="{StaticResource PrimaryColor}"
+                                WidthRequest="80"
+                                HeightRequest="80"
+                                StrokeShape="RoundRectangle 40"
+                                HorizontalOptions="Center">
+
+                            <Label Text="👤"
+                                   FontSize="40"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+
+                        <Label x:Name="UsernameLabel"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
+
+                        <Label x:Name="EmailLabel"
+                               FontSize="12"
+                               TextColor="{StaticResource SecondaryTextColor}"
+                               HorizontalOptions="Center"/>
+
+                        <!-- 🎮 LEVEL -->
+                        <Label x:Name="LevelLabel"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryColor}"
+                               HorizontalOptions="Center"/>
+
+                        <!-- XP BAR -->
+                        <ProgressBar x:Name="XpProgress"
+                                     Progress="0.5"
+                                     HeightRequest="8"
+                                     BackgroundColor="#E0E0E0"/>
+
+                        <Label x:Name="XpLabel"
+                               FontSize="12"
+                               HorizontalOptions="Center"/>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 📊 STATS -->
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="10">
+
+                    <Border Grid.Column="0">
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="📚"
+                                   FontSize="24"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="Уроки"
+                                   FontSize="12"
+                                   TextColor="{StaticResource SecondaryTextColor}"
+                                   HorizontalOptions="Center"/>
+                            <Label x:Name="LessonsLabel"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1">
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="🏆"
+                                   FontSize="24"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="Достижения"
+                                   FontSize="12"
+                                   TextColor="{StaticResource SecondaryTextColor}"
+                                   HorizontalOptions="Center"/>
+                            <Label x:Name="AchievementsCountLabel"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- 🏆 ДОСТИЖЕНИЯ -->
+                <Label Text="🏆 Достижения"
+                       Style="{StaticResource TitleStyle}" />
+
+                <CollectionView x:Name="AchievementsCollection">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border>
+
+                                <HorizontalStackLayout Spacing="10">
+
+                                    <!-- Иконка -->
+                                    <Border BackgroundColor="{StaticResource PrimaryColor}"
+                                            WidthRequest="40"
+                                            HeightRequest="40"
+                                            StrokeShape="RoundRectangle 20">
+
+                                        <Label Text="⭐"
+                                               FontSize="20"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+                                    </Border>
+
+                                    <!-- Текст -->
+                                    <VerticalStackLayout>
+
+                                        <Label Text="{Binding Achievement.Title}"
+                                               FontAttributes="Bold"
+                                               FontSize="16"/>
+
+                                        <Label Text="{Binding Achievement.Description}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource SecondaryTextColor}"/>
+
+                                        <Label Text="{Binding CreatedAt, StringFormat='Получено: {0:dd.MM.yyyy}'}"
+                                               FontSize="11"
+                                               TextColor="Gray"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+                            </Border>
+
+                        </DataTemplate>
+
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- 🔻 Нижняя навигация -->
+        <views:BottomNavBar Grid.Row="1" ActiveTab="Profile"/>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LearningPlatformApp.Views.BottomNavBar">
+
+    <Border Padding="10"
+            BackgroundColor="{StaticResource SurfaceColor}"
+            StrokeThickness="0">
+
+        <Grid ColumnDefinitions="*,*,*,*">
+
+            <!-- Курсы -->
+            <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                <Label x:Name="CoursesIcon" Text="🏠" FontSize="20" HorizontalOptions="Center"/>
+                <Label x:Name="CoursesText" Text="Курсы" FontSize="10" HorizontalOptions="Center"/>
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCoursesTapped"/>
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+
+            <!-- Создать -->
+            <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                <Label x:Name="CreateIcon" Text="➕" FontSize="20" HorizontalOptions="Center"/>
+                <Label x:Name="CreateText" Text="Создать" FontSize="10" HorizontalOptions="Center"/>
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCreateTapped"/>
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+
+            <!-- Профиль -->
+            <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                <Label x:Name="ProfileIcon" Text="👤" FontSize="20" HorizontalOptions="Center"/>
+                <Label x:Name="ProfileText" Text="Профиль" FontSize="10" HorizontalOptions="Center"/>
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProfileTapped"/>
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+
+            <!-- Топ -->
+            <VerticalStackLayout Grid.Column="3" HorizontalOptions="Center">
+                <Label x:Name="LeaderboardIcon" Text="🏆" FontSize="20" HorizontalOptions="Center"/>
+                <Label x:Name="LeaderboardText" Text="Топ" FontSize="10" HorizontalOptions="Center"/>
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnLeaderboardTapped"/>
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+
+        </Grid>
+    </Border>
+</ContentView>

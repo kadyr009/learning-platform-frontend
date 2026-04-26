@@ -1,5 +1,12 @@
 ﻿namespace LearningPlatformApp.Models.Course;
 
+public enum LessonType
+{
+    Theory = 0,
+    Quiz = 1,
+    Code = 2
+}
+
 public class CourseDetails
 {
     public int Id { get; set; }
@@ -26,4 +33,5 @@ public class LessonModel
     public string VideoUrl { get; set; } = string.Empty;
     public int Order { get; set; }
     public bool IsCompleted { get; set; }
+    public LessonType Type { get; set; }
 }

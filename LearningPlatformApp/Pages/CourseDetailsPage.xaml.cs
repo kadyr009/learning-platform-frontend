@@ -6,16 +6,16 @@ namespace LearningPlatformApp.Pages;
 
 public partial class CourseDetailsPage : ContentPage, IQueryAttributablePage<int>
 {
-	private readonly ApiService _apiService;
-	private readonly INavigationService _navigation;
-	private int _courseId;
+    private readonly ApiService _apiService;
+    private readonly INavigationService _navigation;
+    private int _courseId;
 
-	public CourseDetailsPage(ApiService apiService, INavigationService navigation)
-	{
-		InitializeComponent();
-		_apiService = apiService;
-		_navigation = navigation;
-	}
+    public CourseDetailsPage(ApiService apiService, INavigationService navigation)
+    {
+        InitializeComponent();
+        _apiService = apiService;
+        _navigation = navigation;
+    }
 
     public void ApplyParameter(int parameter)
     {
@@ -23,19 +23,19 @@ public partial class CourseDetailsPage : ContentPage, IQueryAttributablePage<int
     }
 
     protected override async void OnAppearing()
-	{
-		base.OnAppearing();
+    {
+        base.OnAppearing();
 
-		var course = await _apiService.GetCourseDetails(_courseId);
+        var course = await _apiService.GetCourseDetails(_courseId);
 
-		if (course != null)
-		{
-			TitleLabel.Text = course.Title;
+        if (course != null)
+        {
+            TitleLabel.Text = course.Title;
             CourseProgress.Progress = course.ProgressPercent / 100.0;
 
-			ModulesCollection.ItemsSource = course.Modules;
+            ModulesCollection.ItemsSource = course.Modules;
         }
-	}
+    }
 
     private async void OnLessonSelected(object sender, SelectionChangedEventArgs e)
     {
@@ -43,11 +43,11 @@ public partial class CourseDetailsPage : ContentPage, IQueryAttributablePage<int
         var lesson = e.CurrentSelection.FirstOrDefault() as LessonModel;
 
         if (lesson == null)
-			return;
-		
+            return;
+
         if (collection != null)
-			collection.SelectedItem = null;
-		Console.WriteLine($"LESSON: {lesson.Content}");
+            collection.SelectedItem = null;
+        
         await _navigation.NavigateToAsync<LessonPage, LessonModel>(Navigation, lesson);
     }
 }

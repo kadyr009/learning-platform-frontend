@@ -2,37 +2,72 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="LearningPlatformApp.Pages.RegisterPage"
-             Title="Register"
              BackgroundColor="{StaticResource BackgroundColor}">
-    <VerticalStackLayout Padding="30" Spacing="15">
-        <Label 
-            Text="Register" 
-            FontSize="28"
-            HorizontalOptions="Center" />
-        <Border>
-            <Entry
-                x:Name="UsernameEntry"
-                Placeholder="Username" />
+
+    <VerticalStackLayout Padding="30" Spacing="18"
+                         VerticalOptions="Center">
+
+        <!-- HEADER -->
+        <Label Text="🆕 СОЗДАНИЕ АККАУНТА"
+               FontSize="26"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="{StaticResource PrimaryColor}" />
+
+        <Label Text="Создай героя и начни обучение"
+               FontSize="14"
+               HorizontalOptions="Center"
+               TextColor="{StaticResource SecondaryTextColor}" />
+
+        <!-- CARD -->
+        <Border Padding="20"
+                StrokeShape="RoundRectangle 20">
+
+            <VerticalStackLayout Spacing="12">
+
+                <!-- USERNAME -->
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="👤" FontSize="18"/>
+                    <Entry x:Name="UsernameEntry"
+                           Placeholder="Имя пользователя"/>
+                </HorizontalStackLayout>
+
+                <!-- EMAIL -->
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="📧" FontSize="18"/>
+                    <Entry x:Name="EmailEntry"
+                           Placeholder="Email"/>
+                </HorizontalStackLayout>
+
+                <!-- PASSWORD -->
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="🔒" FontSize="18"/>
+                    <Entry x:Name="PasswordEntry"
+                           Placeholder="Пароль"
+                           IsPassword="True"/>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+
         </Border>
-        <Border>
-            <Entry
-                x:Name="EmailEntry"
-                Placeholder="Email" />
-        </Border>
-        <Border>
-            <Entry
-                x:Name="PasswordEntry"
-                Placeholder="Password"
-                IsPassword="True" />
-        </Border>
-        <Button
-            Text="Register"
-            Clicked="OnRegisterClicked" />
-        <Button
-            Text="Уже есть аккаунт? Войти"
-            Clicked="OnGoToLoginClicked" />
-        <Label
-            x:Name="ResultLabel"
-            TextColor="Red" />
+
+        <!-- REGISTER BUTTON -->
+        <Button Text="🚀 СОЗДАТЬ ГЕРОЯ"
+                Clicked="OnRegisterClicked"
+                BackgroundColor="{StaticResource PrimaryDark}"
+                TextColor="White"
+                FontAttributes="Bold"/>
+
+        <!-- BACK -->
+        <Button Text="⬅ Уже есть аккаунт? Войти"
+                Clicked="OnGoToLoginClicked"
+                BackgroundColor="Transparent"
+                TextColor="{StaticResource PrimaryColor}"/>
+
+        <Label x:Name="ResultLabel"
+               TextColor="Red"
+               HorizontalOptions="Center"/>
+
     </VerticalStackLayout>
+
 </ContentPage>

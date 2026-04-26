@@ -2,26 +2,133 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="LearningPlatformApp.Pages.LessonPage"
-             Title="Lesson"
              BackgroundColor="{StaticResource BackgroundColor}">
+
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="15">
-            <Label 
-                x:Name="TitleLabel"
-                FontSize="24"
-                FontAttributes="Bold" />
-            <WebView 
-                x:Name="VideoView"
-                HeightRequest="200" />
-            <Label 
-                x:Name="ContentLabel"
-                FontSize="16" />
-            <Label 
-                x:Name="StatusLabel"
-                FontAttributes="Bold" />
-            <Button 
-                Text="Завершить урок"
-                Clicked="OnCompleteClicked"/>
+
+            <!-- 🎯 МИССИЯ -->
+            <Border Padding="15">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="🎯 МИССИЯ"
+                           FontSize="14"
+                           TextColor="{StaticResource PrimaryColor}"
+                           FontAttributes="Bold"/>
+
+                    <Label x:Name="TitleLabel"
+                           FontSize="24"
+                           FontAttributes="Bold"/>
+
+                    <Label Text="Награда: +50 XP"
+                           FontSize="12"
+                           TextColor="{StaticResource SecondaryTextColor}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 📊 СТАТУС -->
+            <Border Padding="10">
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="Статус:"
+                           TextColor="{StaticResource SecondaryTextColor}"/>
+                    <Label x:Name="StatusLabel"
+                           FontAttributes="Bold"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- 🎬 THEORY -->
+            <Border x:Name="TheoryLayout"
+                    IsVisible="False"
+                    Padding="10">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="🎬 Материал"
+                           FontAttributes="Bold"/>
+
+                    <WebView x:Name="VideoView"
+                             HeightRequest="200"/>
+
+                    <Label x:Name="ContentLabel"
+                           FontSize="14"/>
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- 🧠 QUIZ -->
+            <Border x:Name="QuizLayout"
+                    IsVisible="False"
+                    Padding="12">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="🧠 Вопрос"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryColor}"/>
+
+                    <Label x:Name="QuizQuestionLabel"
+                           FontSize="16"/>
+
+                    <CollectionView x:Name="OptionsCollection"
+                                    SelectionMode="Single">
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="10"
+                                        Margin="0,5"
+                                        BackgroundColor="#F3F0FF">
+                                    <Label Text="{Binding Text}" />
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                    <Button Text="Ответить"
+                            Clicked="OnAnswerClicked"/>
+
+                    <Label x:Name="QuizResultLabel"
+                           FontAttributes="Bold"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- 💻 CODE -->
+            <Border x:Name="CodeLayout"
+                    IsVisible="False"
+                    Padding="12">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="💻 Практика кода"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryColor}"/>
+
+                    <Label x:Name="CodeTitleLabel"
+                           FontSize="18"
+                           FontAttributes="Bold"/>
+
+                    <Label x:Name="CodeDescriptionLabel"
+                           FontSize="14"/>
+
+                    <Editor x:Name="CodeEditor"
+                            HeightRequest="150"
+                            Placeholder="Напиши решение..."/>
+
+                    <Button Text="Запустить"
+                            Clicked="OnRunCodeClicked"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- 🏁 ЗАВЕРШЕНИЕ -->
+            <Button Text="ЗАВЕРШИТЬ МИССИЮ"
+                    Clicked="OnCompleteClicked"
+                    BackgroundColor="{StaticResource PrimaryDark}"
+                    TextColor="White"
+                    FontAttributes="Bold"/>
+
         </VerticalStackLayout>
     </ScrollView>
+
 </ContentPage>

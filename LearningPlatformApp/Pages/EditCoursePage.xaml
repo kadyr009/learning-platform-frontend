@@ -1,42 +1,101 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:LearningPlatformApp.Views"
              x:Class="LearningPlatformApp.Pages.EditCoursePage"
-             Title="EditCoursePage"
              BackgroundColor="{StaticResource BackgroundColor}">
-    <VerticalStackLayout Padding="20">
-        <Label 
-            Text="Редактирование курса"
-            FontSize="24" />
-        <CollectionView x:Name="ModulesList">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <VerticalStackLayout>
-                        <Label 
-                            Text="{Binding Title}"
-                            FontAttributes="Bold" />
-                        <CollectionView ItemsSource="{Binding Lessons}">
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate>
-                                    <Border Padding="10" Margin="5">
-                                        <Label Text="{Binding Title}">
-                                            <Label.GestureRecognizers>
-                                                <TapGestureRecognizer Tapped="OnLessonTapped"/>
-                                            </Label.GestureRecognizers>
-                                        </Label>
-                                    </Border>
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
-                        <Button 
-                            Text="➕ Добавить урок"
-                            Clicked="OnAddLessonClicked"/>
-                    </VerticalStackLayout>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-        <Button 
-            Text="➕ Добавить модуль"
-            Clicked="OnAddModuleClicked"/>
-    </VerticalStackLayout>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- 🎮 Заголовок -->
+                <Label Text="🛠 Редактор курса"
+                       Style="{StaticResource TitleStyle}"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Создавай модули и уроки как уровни игры 🎯"
+                       Style="{StaticResource SubtitleStyle}"
+                       HorizontalOptions="Center"/>
+
+                <!-- 📦 Модули -->
+                <CollectionView x:Name="ModulesList">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border Padding="15">
+
+                                <VerticalStackLayout Spacing="10">
+
+                                    <!-- 🧩 Название модуля -->
+                                    <Label Text="{Binding Title}"
+                                           FontAttributes="Bold"
+                                           FontSize="18"/>
+
+                                    <!-- 🎯 Уроки -->
+                                    <CollectionView ItemsSource="{Binding Lessons}"
+                                                    SelectionMode="None">
+
+                                        <CollectionView.ItemTemplate>
+                                            <DataTemplate>
+
+                                                <Border Padding="10"
+                                                        Margin="0,5"
+                                                        BackgroundColor="#F0F0FF">
+
+                                                    <Grid ColumnDefinitions="*,Auto">
+
+                                                        <!-- Название -->
+                                                        <Label Text="{Binding Title}"
+                                                               VerticalOptions="Center"/>
+
+                                                        <!-- ▶️ Кнопка -->
+                                                        <Label Grid.Column="1"
+                                                               Text="▶"
+                                                               FontSize="16"
+                                                               TextColor="{StaticResource PrimaryColor}"
+                                                               VerticalOptions="Center">
+
+                                                            <Label.GestureRecognizers>
+                                                                <TapGestureRecognizer Tapped="OnLessonTapped"/>
+                                                            </Label.GestureRecognizers>
+
+                                                        </Label>
+
+                                                    </Grid>
+
+                                                </Border>
+
+                                            </DataTemplate>
+                                        </CollectionView.ItemTemplate>
+
+                                    </CollectionView>
+
+                                    <!-- ➕ Добавить урок -->
+                                    <Button Text="➕ Добавить урок"
+                                            Clicked="OnAddLessonClicked"/>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+                <!-- ➕ Добавить модуль -->
+                <Button Text="🧩 Добавить модуль"
+                        Clicked="OnAddModuleClicked"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- 🔥 Нижняя навигация -->
+        <views:BottomNavBar Grid.Row="1" ActiveTab="Create"/>
+
+    </Grid>
+
 </ContentPage>

@@ -1,34 +1,76 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:LearningPlatformApp.Views"
              x:Class="LearningPlatformApp.Pages.CreateCoursePage"
-             Title="Create Course"
              BackgroundColor="{StaticResource BackgroundColor}">
-    <VerticalStackLayout Padding="30" Spacing="15">
-        <Label 
-            Text="Создание курса"
-            FontSize="26" 
-            HorizontalOptions="Center" />
-        <Border>
-            <Entry 
-                x:Name="TitleEntry"
-                Placeholder="Название курса" />
-        </Border>
-        <Border>
-            <Entry
-                x:Name="DescriptionEntry"
-                Placeholder="Описание" />
-        </Border>
-        <Border>
-            <Entry
-                x:Name="CategoryEntry"
-                Placeholder="Категория" />
-        </Border>
-        <Button
-            Text="Создать"
-            Clicked="OnCreateClicked" />
-        <Label
-            x:Name="ResultLabel"
-            TextColor="Red" />
-    </VerticalStackLayout>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- 🎮 Заголовок -->
+                <Label Text="🎮 Создать новый курс"
+                       Style="{StaticResource TitleStyle}"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Заполни параметры своего курса как настоящий разработчик 🚀"
+                       Style="{StaticResource SubtitleStyle}"
+                       HorizontalOptions="Center"/>
+
+                <!-- 🧩 Карточка формы -->
+                <Border Padding="15">
+
+                    <VerticalStackLayout Spacing="15">
+
+                        <!-- Название -->
+                        <Label Text="Название"
+                               FontAttributes="Bold"/>
+
+                        <Border>
+                            <Entry x:Name="TitleEntry"
+                                   Placeholder="Например: C# для новичков" />
+                        </Border>
+
+                        <!-- Описание -->
+                        <Label Text="Описание"
+                               FontAttributes="Bold"/>
+
+                        <Border>
+                            <Entry x:Name="DescriptionEntry"
+                                   Placeholder="Чему научится игрок"
+                                   MaxLength="200"/>
+                        </Border>
+
+                        <!-- Категория -->
+                        <Label Text="Категория"
+                               FontAttributes="Bold"/>
+
+                        <Border>
+                            <Entry x:Name="CategoryEntry"
+                                   Placeholder="Программирование / Геймдев / Дизайн"/>
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- 🚀 Кнопка -->
+                <Button Text="🚀 Создать курс"
+                        Clicked="OnCreateClicked"/>
+
+                <!-- 📢 Результат -->
+                <Label x:Name="ResultLabel"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- 🔥 Нижняя навигация -->
+        <views:BottomNavBar Grid.Row="1" ActiveTab="Create"/>
+
+    </Grid>
+
 </ContentPage>

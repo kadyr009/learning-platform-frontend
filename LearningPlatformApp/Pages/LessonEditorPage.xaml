@@ -2,32 +2,95 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="LearningPlatformApp.Pages.LessonEditorPage"
-             Title="Lesson Editor"
              BackgroundColor="{StaticResource BackgroundColor}">
+
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="15">
-            <Label 
-                Text="Редактирование урока"
-                FontSize="24" />
-            <Border>
-                <Entry 
-                    x:Name="TitleEntry"
-                    Placeholder="Название урока" />
+
+            <Label Text="🎮 Редактор миссии"
+           FontSize="24"
+           FontAttributes="Bold"/>
+
+            <!-- Тип урока -->
+            <Border Padding="10">
+                <VerticalStackLayout>
+                    <Label Text="Тип урока"
+                   FontSize="14"
+                   TextColor="Gray"/>
+
+                    <Picker x:Name="TypePicker"
+                    SelectedIndexChanged="OnTypeChanged">
+                        <Picker.Items>
+                            <x:String>Теория</x:String>
+                            <x:String>Квиз</x:String>
+                            <x:String>Код</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
             </Border>
-            <Editor 
-                x:Name="ContentEditor"
+
+            <!-- БАЗА -->
+            <Border>
+                <Entry x:Name="TitleEntry"
+               Placeholder="Название миссии"/>
+            </Border>
+
+            <!-- 📖 THEORY -->
+            <VerticalStackLayout x:Name="TheoryLayout" Spacing="10">
+                <Editor x:Name="ContentEditor"
                 Placeholder="Текст урока"
-                AutoSize="TextChanges"
-                HeightRequest="150"/>
-            <Border>
-                <Entry 
-                    x:Name="VideoEntry"
-                    Placeholder="Ссылка на видео (YouTube)" />
-            </Border>
-            <Button 
-                Text="💾 Сохранить"
-                Clicked="OnSaveClicked"/>
+                HeightRequest="120"/>
+
+                <Entry x:Name="VideoEntry"
+               Placeholder="Ссылка на видео"/>
+            </VerticalStackLayout>
+
+            <!-- 🧠 QUIZ -->
+            <VerticalStackLayout x:Name="QuizLayout"
+                         IsVisible="False"
+                         Spacing="10">
+
+                <Entry x:Name="QuestionEntry"
+               Placeholder="Вопрос"/>
+
+                <Entry x:Name="Option1Entry"
+               Placeholder="Вариант 1"/>
+
+                <Entry x:Name="Option2Entry"
+               Placeholder="Вариант 2"/>
+
+                <Entry x:Name="Option3Entry"
+               Placeholder="Вариант 3"/>
+
+                <Entry x:Name="Option4Entry"
+               Placeholder="Вариант 4"/>
+
+                <Entry x:Name="CorrectIndexEntry"
+               Placeholder="Правильный вариант (1 или 2)"/>
+            </VerticalStackLayout>
+
+            <!-- 💻 CODE -->
+            <VerticalStackLayout x:Name="CodeLayout"
+                         IsVisible="False"
+                         Spacing="10">
+
+                <Entry x:Name="CodeTitleEntry"
+               Placeholder="Название задачи"/>
+
+                <Editor x:Name="CodeDescriptionEntry"
+                Placeholder="Описание задачи"
+                HeightRequest="100"/>
+
+                <Entry x:Name="ExpectedOutputEntry"
+               Placeholder="Ожидаемый результат"/>
+            </VerticalStackLayout>
+
+            <Button Text="💾 Сохранить миссию"
+            Clicked="OnSaveClicked"/>
+
             <Label x:Name="ResultLabel"/>
+
         </VerticalStackLayout>
     </ScrollView>
+
 </ContentPage>

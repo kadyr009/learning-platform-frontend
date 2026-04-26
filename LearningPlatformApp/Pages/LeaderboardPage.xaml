@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:LearningPlatformApp.Views"
+             x:Class="LearningPlatformApp.Pages.LeaderboardPage"
+             Title="Лидерборд"
+             BackgroundColor="{StaticResource BackgroundColor}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- ОСНОВНОЙ КОНТЕНТ -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="15">
+
+                <!-- 🏆 HEADER -->
+                <Label Text="🏆 Лидерборд"
+                       Style="{StaticResource TitleStyle}"
+                       HorizontalOptions="Center"/>
+
+                <!-- 🥇 TOP 3 -->
+                <CollectionView x:Name="TopCollection"
+                                ItemsLayout="HorizontalList"
+                                HeightRequest="160">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border WidthRequest="120"
+                                    Padding="10"
+                                    Margin="5">
+
+                                <VerticalStackLayout Spacing="5"
+                                                     HorizontalOptions="Center">
+
+                                    <!-- Аватар -->
+                                    <Border WidthRequest="50"
+                                            HeightRequest="50"
+                                            StrokeShape="RoundRectangle 25"
+                                            BackgroundColor="{StaticResource PrimaryColor}">
+                                        <Label Text="👤"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"
+                                               FontSize="22"/>
+                                    </Border>
+
+                                    <Label Text="{Binding Username}"
+                                           FontAttributes="Bold"
+                                           FontSize="14"
+                                           HorizontalOptions="Center"/>
+
+                                    <Label Text="{Binding Xp, StringFormat='{0} XP'}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource SecondaryTextColor}"
+                                           HorizontalOptions="Center"/>
+
+                                    <Label Text="{Binding Rank, StringFormat='#{0}'}"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource PrimaryColor}"
+                                           HorizontalOptions="Center"/>
+
+                                </VerticalStackLayout>
+
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Rank}" Value="1">
+                                        <Setter Property="BackgroundColor" Value="#FFD700"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger TargetType="Border" Binding="{Binding Rank}" Value="2">
+                                        <Setter Property="BackgroundColor" Value="#C0C0C0"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger TargetType="Border" Binding="{Binding Rank}" Value="3">
+                                        <Setter Property="BackgroundColor" Value="#CD7F32"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+
+                            </Border>
+
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+                <!-- 👥 ОСТАЛЬНЫЕ -->
+                <CollectionView x:Name="LeaderboardCollection">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border>
+
+                                <Grid ColumnDefinitions="40,*,Auto"
+                                      Padding="10">
+
+                                    <!-- Rank -->
+                                    <Label Text="{Binding Rank}"
+                                           FontAttributes="Bold"
+                                           VerticalOptions="Center"
+                                           FontSize="16"/>
+
+                                    <!-- Name -->
+                                    <Label Grid.Column="1"
+                                           Text="{Binding Username}"
+                                           FontSize="15"
+                                           VerticalOptions="Center"/>
+
+                                    <!-- XP -->
+                                    <VerticalStackLayout Grid.Column="2"
+                                                         HorizontalOptions="End">
+
+                                        <Label Text="{Binding Xp, StringFormat='⚡ {0} XP'}"
+                                               FontSize="13"/>
+
+                                        <Label Text="{Binding Level, StringFormat='⭐ Lvl {0}'}"
+                                               FontSize="11"
+                                               TextColor="{StaticResource SecondaryTextColor}"/>
+
+                                    </VerticalStackLayout>
+
+                                </Grid>
+
+                            </Border>
+
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- 🔥 НИЖНЯЯ НАВИГАЦИЯ -->
+        <views:BottomNavBar Grid.Row="1" ActiveTab="Leaderboard"/>
+
+    </Grid>
+
+</ContentPage>

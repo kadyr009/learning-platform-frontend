@@ -1,7 +1,6 @@
 using LearningPlatformApp.Services;
 using LearningPlatformApp.Models.Course;
 using LearningPlatformApp.Interfaces;
-using System.Reflection;
 
 namespace LearningPlatformApp.Pages;
 
@@ -13,13 +12,12 @@ public partial class EditCoursePage : ContentPage, IQueryAttributablePage<int>
     private int _courseId;
     private List<ModuleModel> _modules = new();
 
-
     public EditCoursePage(ApiService apiService, INavigationService navigationService)
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
         _apiService = apiService;
         _navigationService = navigationService;
-	}
+    }
 
     public void ApplyParameter(int parameter)
     {
@@ -41,9 +39,9 @@ public partial class EditCoursePage : ContentPage, IQueryAttributablePage<int>
 
     private async void OnAddModuleClicked(object sender, EventArgs e)
     {
-        var title = await DisplayPromptAsync("Модуль", "Введите название");
+        var title = await DisplayPromptAsync("?? Новый модуль", "Введите название модуля");
 
-        if (string.IsNullOrEmpty(title))
+        if (string.IsNullOrWhiteSpace(title))
             return;
 
         var module = await _apiService.CreateModule(title, _courseId);
@@ -51,10 +49,12 @@ public partial class EditCoursePage : ContentPage, IQueryAttributablePage<int>
         if (module != null)
         {
             _modules.Add(module);
-            ModulesList.ItemsSource = null;
-            ModulesList.ItemsSource = _modules;
+            RefreshModules();
+
+            await DisplayAlert("Успех", "Модуль добавлен ??", "OK");
         }
     }
+
     private async void OnAddLessonClicked(object sender, EventArgs e)
     {
         var button = sender as Button;
@@ -63,9 +63,9 @@ public partial class EditCoursePage : ContentPage, IQueryAttributablePage<int>
         if (module == null)
             return;
 
-        var title = await DisplayPromptAsync("Урок", "Введите название");
+        var title = await DisplayPromptAsync("?? Новый урок", "Введите название урока");
 
-        if (string.IsNullOrEmpty(title))
+        if (string.IsNullOrWhiteSpace(title))
             return;
 
         var lesson = await _apiService.CreateLesson(title, module.Id);
@@ -73,8 +73,9 @@ public partial class EditCoursePage : ContentPage, IQueryAttributablePage<int>
         if (lesson != null)
         {
             module.Lessons.Add(lesson);
-            ModulesList.ItemsSource = null;
-            ModulesList.ItemsSource = _modules;
+            RefreshModules();
+
+            await DisplayAlert("Успех", "Урок добавлен ??", "OK");
         }
     }
 
@@ -87,5 +88,11 @@ public partial class EditCoursePage : ContentPage, IQueryAttributablePage<int>
             return;
 
         await _navigationService.NavigateToAsync<LessonEditorPage, LessonModel>(Navigation, lesson);
+    }
+
+    private void RefreshModules()
+    {
+        ModulesList.ItemsSource = null;
+        ModulesList.ItemsSource = _modules;
     }
 }
